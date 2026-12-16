@@ -1,0 +1,224 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Services Platform — Simple Client Guide</title>
+  <style>
+    @page { size:A4; margin:15mm 15mm 17mm; }
+    * { box-sizing:border-box; }
+    :root { --ink:#17211f; --muted:#596762; --paper:#f5f8f6; --teal:#123f3a; --teal2:#1f5e55; --sage:#dce5d6; --gold:#c3a46d; --line:#dce3df; --clay:#876b3d; }
+    html { font-size:11pt; }
+    body { margin:0; color:var(--ink); font-family:Inter,"Segoe UI",Arial,sans-serif; line-height:1.55; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; color:var(--teal); }
+    h1 { font-size:31pt; line-height:1.05; margin-bottom:12px; }
+    h2 { font-size:22pt; line-height:1.12; margin-bottom:10px; }
+    h3 { color:var(--teal); font-size:13pt; margin:14px 0 5px; }
+    p { margin-bottom:9px; }
+    ul,ol { margin:6px 0 11px 20px; padding:0; }
+    li { margin:4px 0; }
+    .cover { min-height:265mm; margin:-15mm -15mm -17mm; padding:22mm 19mm; color:white; background:linear-gradient(145deg,var(--teal) 0 69%,#0b302c 69%); position:relative; overflow:hidden; page-break-after:always; }
+    .cover:after { content:""; position:absolute; width:155mm; height:155mm; right:-66mm; bottom:-44mm; border:1px solid rgba(255,255,255,.18); border-radius:50%; box-shadow:0 0 0 24mm rgba(255,255,255,.035),0 0 0 48mm rgba(255,255,255,.022); }
+    .brand { display:flex; align-items:center; gap:10px; position:relative; z-index:2; }
+    .mark { width:42px; height:42px; display:flex; align-items:center; justify-content:center; border:1px solid rgba(255,255,255,.55); border-radius:50%; color:#f1ddad; font:20pt Georgia,serif; }
+    .brand strong { font:17pt Georgia,serif; }
+    .cover-main { margin-top:51mm; position:relative; z-index:2; max-width:150mm; }
+    .cover h1 { color:white; font-size:38pt; }
+    .cover .lead { color:#edf4f1; font-size:15pt; line-height:1.45; max-width:125mm; }
+    .kicker,.eyebrow { color:var(--clay); text-transform:uppercase; letter-spacing:1.8px; font-size:8pt; font-weight:800; }
+    .cover .kicker { color:#e3d2a5; }
+    .cover-meta { position:absolute; left:19mm; bottom:20mm; z-index:2; color:#dce9e4; font-size:9.5pt; }
+    .cover-meta b { color:white; }
+    .page { page-break-before:always; }
+    .head { border-bottom:2px solid var(--gold); padding-bottom:7px; margin-bottom:16px; }
+    .head h2 { margin:0; }
+    .lead { color:#374640; font-size:12.5pt; line-height:1.55; }
+    .callout { background:var(--teal); color:white; padding:15px 17px; border-radius:10px; margin:13px 0; }
+    .callout strong { color:#f1ddad; }
+    .note { background:#fbfaf6; border-left:4px solid var(--gold); padding:11px 13px; margin:11px 0; }
+    .grid2,.grid3 { display:grid; gap:11px; margin:11px 0; }
+    .grid2 { grid-template-columns:1fr 1fr; }
+    .grid3 { grid-template-columns:repeat(3,1fr); }
+    .card { border:1px solid var(--line); border-radius:9px; padding:12px; break-inside:avoid; }
+    .card h3 { margin-top:0; }
+    .number { width:28px; height:28px; border-radius:50%; background:var(--sage); color:var(--teal); display:flex; align-items:center; justify-content:center; font-weight:800; margin-bottom:7px; }
+    .flow { display:flex; gap:6px; margin:13px 0; }
+    .step { flex:1; background:var(--paper); border:1px solid var(--line); border-radius:8px; padding:9px; font-size:9pt; }
+    .step b { display:block; color:var(--teal); margin-bottom:3px; }
+    .arrow { align-self:center; color:var(--gold); font-weight:900; }
+    table { width:100%; border-collapse:collapse; margin:10px 0 14px; font-size:9.7pt; }
+    th { background:var(--teal); color:white; text-align:left; padding:8px; }
+    td { padding:7px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    tr:nth-child(even) td { background:#f8faf8; }
+    tr { break-inside:avoid; }
+    .phase { border-left:4px solid var(--teal2); padding-left:13px; margin:14px 0; break-inside:avoid; }
+    .phase span { display:inline-block; background:var(--sage); color:var(--teal); font-weight:800; font-size:8pt; padding:3px 8px; border-radius:20px; }
+    .choice { border-top:4px solid var(--teal2); }
+    .choice.recommended { border-top-color:var(--gold); background:#fbfaf6; }
+    .tag { display:inline-block; border:1px solid var(--gold); color:var(--clay); border-radius:20px; padding:2px 7px; font-size:7.5pt; font-weight:800; }
+    .footer-note { border-top:1px solid var(--line); padding-top:7px; margin-top:17px; color:var(--muted); font-size:8pt; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="brand"><span class="mark">H</span><strong>[Your Company]</strong></div>
+    <div class="cover-main">
+      <p class="kicker">Simple client guide</p>
+      <h1>Home Services<br/>Platform</h1>
+      <p class="lead">Everything you need to understand before developing a platform for booking trusted cleaners, plumbers, electricians, AC technicians and other home-service professionals.</p>
+    </div>
+    <div class="cover-meta"><b>Prepared for:</b> [Client Name]<br/><b>Prepared by:</b> [Your Name / Company]<br/><b>Contact:</b> [Phone / Email]</div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Project overview</p>
+    <h1 style="font-size:28pt">What are we building?</h1>
+    <p class="lead">A home-services platform that helps customers find, book and pay trusted professionals for work in their homes or properties.</p>
+    <div class="callout"><strong>The goal:</strong> make home-service booking easier, safer and more reliable for customers, while helping good service providers receive more work and manage their bookings.</div>
+    <h3>Examples of services</h3>
+    <div class="grid3">
+      <div class="card">Home and office cleaning</div>
+      <div class="card">Plumbing services</div>
+      <div class="card">Electrical repairs</div>
+      <div class="card">AC servicing and repair</div>
+      <div class="card">Appliance repair</div>
+      <div class="card">Painting and carpentry</div>
+    </div>
+    <h3>Who will use the platform?</h3>
+    <div class="grid3">
+      <div class="card"><h3>Customers</h3><p>People who need a trusted professional for a home or property.</p></div>
+      <div class="card"><h3>Service providers</h3><p>Independent professionals and home-service companies looking for jobs.</p></div>
+      <div class="card"><h3>Platform team</h3><p>The administrators who approve providers, monitor bookings and help users.</p></div>
+    </div>
+    <div class="note"><b>Important:</b> this project focuses on booking home services. It does not include permanent recruitment for nannies, live-in housekeepers, drivers or domestic employees unless added as a separate future product.</div>
+  </section>
+
+  <section class="page">
+    <div class="head"><p class="eyebrow">How it works</p><h2>The customer experience</h2></div>
+    <p class="lead">The platform takes the customer from “I need help” to a completed and reviewed service.</p>
+    <div class="flow"><div class="step"><b>1. Choose</b>Select a home service</div><div class="arrow">›</div><div class="step"><b>2. Describe</b>Add location, time, details and photos</div><div class="arrow">›</div><div class="step"><b>3. Match</b>See or receive suitable providers</div></div>
+    <div class="flow"><div class="step"><b>4. Agree</b>Accept a fixed price or quotation</div><div class="arrow">›</div><div class="step"><b>5. Book</b>Confirm and pay</div><div class="arrow">›</div><div class="step"><b>6. Complete</b>Receive service, confirm and review</div></div>
+    <h3>A customer should be able to:</h3>
+    <ul><li>Create an account and save contact details.</li><li>Choose a service and preferred date.</li><li>Add an address, landmark and map location.</li><li>Explain the work and upload pictures.</li><li>View provider profiles, ratings and verification badges.</li><li>Receive and accept quotations where the price is not fixed.</li><li>Pay online and receive confirmation.</li><li>See booking status and provider arrival information.</li><li>Confirm completion, leave a review or report a problem.</li><li>Book the same provider or service again.</li></ul>
+    <h3>Two simple pricing methods</h3>
+    <div class="grid2">
+      <div class="card"><h3>Fixed price</h3><p>Best for standard services such as regular cleaning or routine AC servicing.</p></div>
+      <div class="card"><h3>Request a quotation</h3><p>Best for repairs where the professional must first understand the problem.</p></div>
+    </div>
+    <div class="callout"><strong>A better experience:</strong> the price, work details and approved additional costs should be recorded on the platform to reduce misunderstandings.</div>
+  </section>
+
+  <section class="page">
+    <div class="head"><p class="eyebrow">Provider experience</p><h2>How professionals receive work</h2></div>
+    <p class="lead">Providers create a professional profile, complete the required checks and receive jobs that match their skills, location and availability.</p>
+    <div class="grid2">
+      <div class="card"><div class="number">1</div><h3>Apply</h3><p>Create an individual or business account and select offered services.</p></div>
+      <div class="card"><div class="number">2</div><h3>Get verified</h3><p>Submit identity, business, banking, reference and skill information.</p></div>
+      <div class="card"><div class="number">3</div><h3>Set availability</h3><p>Choose service areas, working hours, prices and job preferences.</p></div>
+      <div class="card"><div class="number">4</div><h3>Receive jobs</h3><p>Accept suitable requests or submit a quotation to the customer.</p></div>
+      <div class="card"><div class="number">5</div><h3>Complete the work</h3><p>Check in, follow the agreed scope and upload completion evidence.</p></div>
+      <div class="card"><div class="number">6</div><h3>Get paid</h3><p>View earnings and receive settlement after successful completion.</p></div>
+    </div>
+    <h3>Individual and company accounts</h3>
+    <table>
+      <tr><th>Individual professional</th><th>Service company</th></tr>
+      <tr><td>Personal profile, services, schedule, jobs, earnings and reviews</td><td>Business profile, multiple workers, job assignment, team schedule and reports</td></tr>
+      <tr><td>The individual performs the booked work</td><td>The company assigns a verified worker to each booking</td></tr>
+    </table>
+    <div class="note"><b>Customer safety:</b> the customer should always see the profile of the actual person assigned to visit the property—not only the company name.</div>
+  </section>
+
+  <section class="page">
+    <div class="head"><p class="eyebrow">Platform features</p><h2>What the first version includes</h2></div>
+    <div class="grid2">
+      <div class="card"><h3>Customer side</h3><ul><li>Registration and profile</li><li>Service search and categories</li><li>Location and address details</li><li>Booking and scheduling</li><li>Provider profiles and quotations</li><li>Online payment</li><li>Status updates</li><li>Ratings and support</li></ul></div>
+      <div class="card"><h3>Provider side</h3><ul><li>Application and verification</li><li>Service and location settings</li><li>Availability schedule</li><li>Job requests</li><li>Quotation tools</li><li>Arrival and completion steps</li><li>Earnings and payouts</li><li>Performance history</li></ul></div>
+      <div class="card"><h3>Admin side</h3><ul><li>Approve providers</li><li>Create services and locations</li><li>Monitor all bookings</li><li>Manage customers and providers</li><li>Review payments and refunds</li><li>Handle reports and disputes</li><li>View platform performance</li></ul></div>
+      <div class="card"><h3>Shared features</h3><ul><li>Mobile-friendly design</li><li>Email/SMS/WhatsApp notifications</li><li>Map and service-area support</li><li>Secure media uploads</li><li>Payment records and receipts</li><li>Privacy and access controls</li></ul></div>
+    </div>
+    <h3>Website first or mobile applications?</h3>
+    <p>For the first release, we usually recommend a mobile-friendly web platform that works well on phones and computers. It is faster and more affordable to launch. Dedicated Android and iPhone applications can be added when the business has active users and proven demand.</p>
+    <div class="callout"><strong>Recommended first version:</strong> customer platform + provider platform + admin dashboard + payments + location support + notifications.</div>
+  </section>
+
+  <section class="page">
+    <div class="head"><p class="eyebrow">Trust and management</p><h2>More than a list of phone numbers</h2></div>
+    <p class="lead">The platform should help customers understand who is coming, what was agreed and what happens if a service does not go as planned.</p>
+    <h3>Provider checks may include:</h3>
+    <div class="grid3">
+      <div class="card">Phone and identity verification</div>
+      <div class="card">Selfie and profile photograph</div>
+      <div class="card">Bank-account confirmation</div>
+      <div class="card">Address or reference checks</div>
+      <div class="card">Skill or portfolio review</div>
+      <div class="card">Business verification for companies</div>
+    </div>
+    <h3>Service protection features</h3>
+    <ul><li>The customer sees the assigned provider before arrival.</li><li>An OTP can confirm arrival at the property.</li><li>Quotes show labour, materials and approved additional costs.</li><li>Important messages and booking changes remain recorded.</li><li>Providers can upload before-and-after evidence where appropriate.</li><li>Only completed bookings can produce customer reviews.</li><li>The admin team can pause, investigate or resolve a disputed booking.</li></ul>
+    <h3>How the business can make money</h3>
+    <table>
+      <tr><th>Revenue option</th><th>How it works</th></tr>
+      <tr><td>Booking commission</td><td>The platform receives a percentage of each completed job.</td></tr>
+      <tr><td>Customer booking fee</td><td>A small, clearly displayed service or protection fee.</td></tr>
+      <tr><td>Recurring plans</td><td>Weekly or monthly cleaning and maintenance packages.</td></tr>
+      <tr><td>Business plans</td><td>Subscriptions for property managers, shortlets or offices.</td></tr>
+    </table>
+    <div class="note"><b>Business advice:</b> start with a small number of services and one location. A reliable platform in a focused area is stronger than a nationwide platform that cannot fulfil bookings.</div>
+  </section>
+
+  <section class="page">
+    <div class="head"><p class="eyebrow">Development</p><h2>How the project will be delivered</h2></div>
+    <div class="phase"><span>Phase 1 · Planning</span><h3>Understand and define</h3><p>Confirm the target location, services, customers, provider process, revenue model, policies and exact first-version features.</p></div>
+    <div class="phase"><span>Phase 2 · Design</span><h3>Plan the user experience</h3><p>Create the customer, provider and admin screens. Review how booking, quotations, payment and completion will work before coding.</p></div>
+    <div class="phase"><span>Phase 3 · Development</span><h3>Build and connect</h3><p>Develop the platform, database, dashboard and agreed third-party services such as payments, maps and notifications.</p></div>
+    <div class="phase"><span>Phase 4 · Testing</span><h3>Check real workflows</h3><p>Test different devices, user roles, bookings, payments, permissions and common failure situations.</p></div>
+    <div class="phase"><span>Phase 5 · Launch</span><h3>Release carefully</h3><p>Launch with selected users and providers, monitor the first bookings, fix issues and prepare the improvement roadmap.</p></div>
+    <h3>Estimated timeline</h3>
+    <table>
+      <tr><th>Project type</th><th>Typical duration</th></tr>
+      <tr><td>Planning and interactive prototype</td><td>2–4 weeks</td></tr>
+      <tr><td>Focused marketplace MVP</td><td>Approximately 12–18 weeks</td></tr>
+      <tr><td>Advanced platform with mobile apps and extra automation</td><td>Timeline confirmed after full scope</td></tr>
+    </table>
+    <div class="note">Timelines depend on the approved features, speed of client feedback, external vendor approvals and whether content and policies are ready.</div>
+  </section>
+
+  <section class="page">
+    <div class="head"><p class="eyebrow">Cost and options</p><h2>What determines the project price?</h2></div>
+    <p class="lead">There is no single price for every home-services platform. The quotation depends on what the client needs in the first release.</p>
+    <div class="grid2">
+      <div class="card"><h3>Main cost factors</h3><ul><li>Number of services and launch locations</li><li>Customer, provider and company-account features</li><li>Fixed pricing, quotations or both</li><li>Payment and payout requirements</li><li>Identity and business verification</li><li>Maps and location tracking</li><li>Chat, SMS or WhatsApp notifications</li><li>Admin and reporting requirements</li><li>Website only or native mobile apps</li><li>Launch and ongoing support</li></ul></div>
+      <div class="card"><h3>Third-party costs</h3><ul><li>Hosting and domain</li><li>Payment processing</li><li>Identity verification</li><li>Maps and location services</li><li>SMS or WhatsApp messages</li><li>Email delivery</li><li>App-store accounts</li><li>Legal and compliance support</li></ul></div>
+    </div>
+    <h3>Three ways to begin</h3>
+    <div class="grid3">
+      <div class="card choice"><span class="tag">Option 1</span><h3>Planning package</h3><p>Business model, requirements, workflows, prototype, roadmap and detailed quotation.</p></div>
+      <div class="card choice recommended"><span class="tag">Recommended</span><h3>Marketplace MVP</h3><p>Customer, provider and admin platforms with the essential booking and payment features.</p></div>
+      <div class="card choice"><span class="tag">Option 3</span><h3>Advanced platform</h3><p>MVP plus mobile apps, deeper automation, company tools and launch support.</p></div>
+    </div>
+    <div class="callout"><strong>Friendly answer about price:</strong> the cost depends on the exact features and how advanced you want the first version to be. Once we confirm your launch location, service categories, preferred features and timeline, we will provide a clear quotation. We can also begin with a focused MVP and expand as the business grows.</div>
+  </section>
+
+  <section class="page">
+    <div class="head"><p class="eyebrow">Next step</p><h2>Information needed for your quotation</h2></div>
+    <p class="lead">Answering these questions will allow us to recommend the right first version and price it properly.</p>
+    <ol>
+      <li>What city or area should the platform launch in?</li>
+      <li>Which home services should be available first?</li>
+      <li>Will providers register themselves, or will your team add them?</li>
+      <li>Should customers choose a provider or be automatically matched?</li>
+      <li>Will services use fixed prices, quotations or both?</li>
+      <li>Should customers pay through the platform?</li>
+      <li>Do you need individual providers, service companies or both?</li>
+      <li>Do you want a website first or website plus mobile applications?</li>
+      <li>Who will verify providers and handle customer complaints?</li>
+      <li>What is your preferred launch timeline and budget range?</li>
+    </ol>
+    <h3>What happens after the discussion?</h3>
+    <div class="flow"><div class="step"><b>1. Consultation</b>We understand the idea and priorities</div><div class="arrow">›</div><div class="step"><b>2. Recommendation</b>We propose the right first version</div><div class="arrow">›</div><div class="step"><b>3. Quotation</b>You receive the scope, timeline and price</div><div class="arrow">›</div><div class="step"><b>4. Kickoff</b>Work begins after approval</div></div>
+    <div class="callout" style="margin-top:25px"><strong>[Your Company]</strong><br/>[Your website]<br/>[Your email] &nbsp; · &nbsp; [Your phone / WhatsApp]<br/><br/><b>Let’s build a home-services platform people can trust.</b></div>
+    <div class="footer-note">Client guide template · Replace all bracketed details before sharing · Final scope and price are confirmed through a formal quotation and agreement.</div>
+  </section>
+</body>
+</html>

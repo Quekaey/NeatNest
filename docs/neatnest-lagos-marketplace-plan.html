@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>NeatNest Lagos Home Services Marketplace — Development & Business Plan</title>
+  <style>
+    @page { size: A4; margin: 14mm 14mm 16mm; }
+    * { box-sizing: border-box; }
+    :root { --ink:#17211f; --muted:#596762; --paper:#f6f8f6; --teal:#123f3a; --teal2:#1f5e55; --sage:#dce5d6; --gold:#c3a46d; --line:#dce3df; --clay:#876b3d; }
+    html { font-size: 10.4pt; }
+    body { margin:0; color:var(--ink); font-family: Inter, "Segoe UI", Arial, sans-serif; line-height:1.48; background:white; }
+    h1,h2,h3,h4,p { margin-top:0; }
+    h1,h2 { font-family: Georgia, "Times New Roman", serif; color:var(--teal); }
+    h1 { font-size:31pt; line-height:1.03; letter-spacing:-.7px; margin-bottom:12px; }
+    h2 { font-size:20pt; line-height:1.12; margin-bottom:10px; }
+    h3 { font-size:12.5pt; color:var(--teal); margin:15px 0 6px; }
+    h4 { font-size:10.5pt; margin:11px 0 4px; }
+    p { margin-bottom:8px; }
+    ul,ol { margin:6px 0 10px 19px; padding:0; }
+    li { margin:3px 0; }
+    a { color:var(--teal2); text-decoration:none; }
+    .cover { min-height:268mm; background:linear-gradient(145deg,var(--teal) 0 67%,#0e302c 67%); color:white; margin:-14mm -14mm -16mm; padding:22mm 18mm 18mm; position:relative; overflow:hidden; page-break-after:always; }
+    .cover:after { content:""; position:absolute; width:150mm; height:150mm; right:-62mm; bottom:-43mm; border:1px solid rgba(255,255,255,.18); border-radius:50%; box-shadow:0 0 0 24mm rgba(255,255,255,.035),0 0 0 48mm rgba(255,255,255,.025); }
+    .brand { display:flex; align-items:center; gap:11px; position:relative; z-index:2; }
+    .brand img { width:43px; height:43px; padding:8px; border-radius:50%; background:#fff; }
+    .brand strong { font-family:Georgia,serif; font-size:18pt; color:white; }
+    .cover-main { margin-top:51mm; max-width:145mm; position:relative; z-index:2; }
+    .cover h1 { color:white; font-size:37pt; }
+    .cover .kicker { text-transform:uppercase; letter-spacing:2.1px; color:#e3d2a5; font-size:8.5pt; font-weight:700; }
+    .cover .lead { font-size:15pt; line-height:1.4; color:#eef3ef; max-width:126mm; }
+    .cover-meta { position:absolute; bottom:20mm; left:18mm; z-index:2; font-size:9.3pt; color:#dbe8e3; }
+    .cover-meta b { color:white; }
+    .section { page-break-before:always; }
+    .section-head { display:flex; align-items:flex-end; justify-content:space-between; border-bottom:2px solid var(--gold); padding-bottom:7px; margin-bottom:14px; }
+    .section-no { font-size:8.5pt; color:var(--clay); text-transform:uppercase; letter-spacing:1.5px; font-weight:800; }
+    .section-head h2 { margin:0; }
+    .eyebrow { color:var(--clay); text-transform:uppercase; letter-spacing:1.4px; font-size:8pt; font-weight:800; }
+    .lead { color:#374640; font-size:12pt; line-height:1.5; }
+    .callout { background:var(--teal); color:white; border-radius:10px; padding:14px 16px; margin:13px 0; }
+    .callout strong { color:#f1ddad; }
+    .note { background:#fbfaf6; border-left:4px solid var(--gold); padding:10px 12px; margin:10px 0; }
+    .grid2,.grid3,.grid4 { display:grid; gap:10px; margin:10px 0; }
+    .grid2 { grid-template-columns:1fr 1fr; }
+    .grid3 { grid-template-columns:repeat(3,1fr); }
+    .grid4 { grid-template-columns:repeat(4,1fr); }
+    .card { border:1px solid var(--line); border-radius:9px; padding:11px; background:white; break-inside:avoid; }
+    .card h3 { margin-top:0; }
+    .card p:last-child,.card ul:last-child { margin-bottom:0; }
+    .stat { background:var(--paper); border-top:3px solid var(--teal2); }
+    .stat b { display:block; font-family:Georgia,serif; font-size:19pt; color:var(--teal); }
+    table { width:100%; border-collapse:collapse; margin:9px 0 13px; font-size:9.1pt; break-inside:auto; }
+    th { background:var(--teal); color:white; text-align:left; padding:7px 8px; }
+    td { border-bottom:1px solid var(--line); padding:6px 8px; vertical-align:top; }
+    tr { break-inside:avoid; }
+    tr:nth-child(even) td { background:#f8faf8; }
+    .small { font-size:8.5pt; color:var(--muted); }
+    .flow { display:flex; gap:5px; align-items:stretch; margin:12px 0; }
+    .step { flex:1; background:var(--paper); border:1px solid var(--line); border-radius:7px; padding:8px; font-size:8.6pt; }
+    .step b { display:block; color:var(--teal); margin-bottom:3px; }
+    .arrow { align-self:center; color:var(--gold); font-weight:900; }
+    .phase { border-left:4px solid var(--teal2); padding-left:12px; margin:12px 0; break-inside:avoid; }
+    .phase .time { display:inline-block; background:var(--sage); color:var(--teal); font-weight:800; font-size:8pt; padding:3px 7px; border-radius:20px; margin-bottom:5px; }
+    .priority { display:inline-block; border:1px solid var(--gold); color:var(--clay); border-radius:20px; padding:2px 7px; font-size:7.5pt; font-weight:800; }
+    .footer-note { margin-top:16px; border-top:1px solid var(--line); padding-top:7px; font-size:8pt; color:var(--muted); }
+    .toc td { border-bottom:1px dotted #b7c2bd; padding:7px 2px; }
+    .toc td:last-child { text-align:right; color:var(--clay); font-weight:700; }
+    .page-break { page-break-before:always; }
+    .avoid { break-inside:avoid; }
+    .check { color:var(--teal2); font-weight:900; }
+    .compact { font-size:9.35pt; line-height:1.38; }
+    .compact .section-head { margin-bottom:10px; }
+    .compact h3 { margin:10px 0 4px; }
+    .compact .grid2 { gap:7px; margin:7px 0; }
+    .compact .card { padding:8px 9px; }
+    .compact table { font-size:8.25pt; margin:6px 0 8px; }
+    .compact th,.compact td { padding:4px 6px; }
+    .compact ul { margin-top:3px; margin-bottom:6px; }
+    .compact li { margin:1px 0; }
+    @media print { a { color:inherit; } }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="brand"><img src="../public/assets/neatnest-logo-mark.svg" alt="NeatNest logo" /><strong>NeatNest Services</strong></div>
+    <div class="cover-main">
+      <p class="kicker">Lagos-first marketplace strategy</p>
+      <h1>Development &amp;<br/>Business Plan</h1>
+      <p class="lead">A practical blueprint for turning NeatNest from a premium cleaning brand into a trusted, managed marketplace for verified home services.</p>
+    </div>
+    <div class="cover-meta"><b>Strategy edition:</b> 25 October 2026<br/><b>Launch market:</b> Lagos, Nigeria<br/><b>Status:</b> Planning document — assumptions require pilot validation</div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Purpose of this document</p>
+    <h1 style="font-size:27pt">The plan in one sentence</h1>
+    <p class="lead">NeatNest will help Lagos households and property operators book trusted local professionals, agree transparent terms, pay safely, follow service delivery, and receive support when something goes wrong.</p>
+    <div class="callout"><strong>The strategic decision:</strong> do not launch as an open directory or attempt all of Lagos at once. Launch as a managed marketplace in one dense service corridor, with a small verified provider network and human-assisted operations.</div>
+    <div class="grid3">
+      <div class="card stat"><b>1 corridor</b><span>Initial Island cluster before citywide expansion</span></div>
+      <div class="card stat"><b>5 services</b><span>Focused launch catalogue</span></div>
+      <div class="card stat"><b>30–50 pros</b><span>Manually recruited and verified pilot supply</span></div>
+    </div>
+    <h3>Recommended launch scope</h3>
+    <p><b>Geography:</b> Lekki Phase 1, Ikate, Oniru, Victoria Island and Ikoyi. Chevron and Ajah become the next expansion ring only after arrival-time and completion targets are consistently met.</p>
+    <p><b>Categories:</b> residential/office cleaning, plumbing, electrical work, AC servicing/repair and appliance repair.</p>
+    <p><b>Primary customers:</b> busy households, shortlet operators, landlords/property managers, small offices and estates.</p>
+    <p><b>Positioning:</b> “Trusted home help, wherever you are.” NeatNest sells confidence and accountability—not merely access to phone numbers.</p>
+    <h3>What NeatNest is—and is not</h3>
+    <table>
+      <tr><th>NeatNest is</th><th>NeatNest is not</th></tr>
+      <tr><td>A managed, verified service marketplace</td><td>A classifieds page filled with unverified listings</td></tr>
+      <tr><td>A booking, payment and accountability layer</td><td>A promise that identity verification alone guarantees quality</td></tr>
+      <tr><td>A Lagos operations business supported by technology</td><td>A software-only company with no field operations</td></tr>
+      <tr><td>A phased path from cleaning into adjacent services</td><td>An immediate launch of every home service in Nigeria</td></tr>
+    </table>
+    <div class="footer-note">Confidential working plan for NeatNest Services. Financial values are illustrative planning assumptions.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">Contents</div><h2>What this plan covers</h2></div></div>
+    <table class="toc">
+      <tr><td>1. Opportunity and strategy</td><td>Market focus</td></tr>
+      <tr><td>2. Customers, providers and value proposition</td><td>Marketplace sides</td></tr>
+      <tr><td>3. Service catalogue and marketplace rules</td><td>Launch offer</td></tr>
+      <tr><td>4. End-to-end product experience</td><td>Core workflows</td></tr>
+      <tr><td>5. Trust, safety and service quality</td><td>Defensibility</td></tr>
+      <tr><td>6. Business model and unit economics</td><td>Revenue engine</td></tr>
+      <tr><td>7. Operations model for Lagos</td><td>How delivery works</td></tr>
+      <tr><td>8. Development plan and technical architecture</td><td>What to build</td></tr>
+      <tr><td>9. Roadmap, team and indicative budget</td><td>Execution</td></tr>
+      <tr><td>10. Go-to-market plan</td><td>Demand and supply</td></tr>
+      <tr><td>11. Metrics, risks and controls</td><td>Management system</td></tr>
+      <tr><td>12. Compliance and next 30 days</td><td>Launch readiness</td></tr>
+    </table>
+    <div class="note"><b>Existing asset:</b> NeatNest already has a premium cleaning-services website and visual identity. That is useful credibility for the managed pilot. The marketplace should be introduced as an expansion, while the current site continues capturing cleaning enquiries.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">01</div><h2>Opportunity and strategy</h2></div><span class="priority">Lagos first</span></div>
+    <p class="lead">The opportunity is not the absence of artisans. It is the difficulty of finding a dependable person, agreeing the real price, controlling access to the home, and obtaining help when delivery fails.</p>
+    <div class="grid2">
+      <div class="card"><h3>Customer pain</h3><ul><li>Informal referrals are slow and inconsistent.</li><li>Prices change after arrival.</li><li>Skill and identity are difficult to verify.</li><li>Lateness and no-shows are common.</li><li>There is little evidence or recourse after a bad job.</li></ul></div>
+      <div class="card"><h3>Provider pain</h3><ul><li>Good professionals struggle to signal trust.</li><li>Work is irregular and referral-dependent.</li><li>Customers cancel or delay payment.</li><li>Transport can consume the job margin.</li><li>Small brands lack scheduling and customer tools.</li></ul></div>
+    </div>
+    <h3>Strategic wedge</h3>
+    <p>Use cleaning—the category NeatNest already understands—as the recurring relationship product. Add selected repair categories to increase frequency and average order value. Customers who trust NeatNest with regular cleaning are more likely to use it for AC, plumbing or electrical work.</p>
+    <h3>Geographic rollout logic</h3>
+    <table>
+      <tr><th>Ring</th><th>Areas</th><th>Release condition</th></tr>
+      <tr><td><b>Pilot core</b></td><td>Lekki Phase 1, Ikate, Oniru, VI, Ikoyi</td><td>Launch area</td></tr>
+      <tr><td><b>Expansion 1</b></td><td>Chevron, VGC, Ajah</td><td>≥85% fulfilment and stable travel economics</td></tr>
+      <tr><td><b>Expansion 2</b></td><td>Yaba, Surulere, Gbagada, Maryland, Ikeja</td><td>Dedicated Mainland provider supply and operations lead</td></tr>
+      <tr><td><b>Later</b></td><td>Additional Lagos zones</td><td>Density before coverage; never expand only for map optics</td></tr>
+    </table>
+    <h3>Competitive position</h3>
+    <p>Other Nigerian platforms already market verified providers, nearby matching and protected payment. NeatNest therefore should not claim uniqueness from those features alone. Its differentiation must be measurable execution: curated provider quality, fast human support, repeat-service consistency, transparent scopes and strong property-manager workflows.</p>
+    <div class="callout"><strong>Defensible advantage:</strong> local service density + verified delivery history + operational playbooks + trusted customer relationships. The app is an enabler of that advantage.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">02</div><h2>Marketplace sides &amp; value</h2></div></div>
+    <div class="grid3">
+      <div class="card"><h3>Customers</h3><p>Households, renters, homeowners and busy professionals.</p><p><b>Promise:</b> a suitable, identifiable professional with agreed terms and support.</p></div>
+      <div class="card"><h3>Property operators</h3><p>Shortlets, landlords, estates and small offices.</p><p><b>Promise:</b> repeatable service, records, approvals and consolidated oversight.</p></div>
+      <div class="card"><h3>Providers</h3><p>Independent professionals and registered service brands.</p><p><b>Promise:</b> qualified demand, clear jobs, protected earnings and business tools.</p></div>
+    </div>
+    <h3>Account design</h3>
+    <table>
+      <tr><th>Account</th><th>Core capabilities</th><th>Verification</th></tr>
+      <tr><td>Customer</td><td>Request, quote, book, pay, track, approve, review, dispute, rebook</td><td>Phone/email; risk-based additional checks</td></tr>
+      <tr><td>Individual provider</td><td>Profile, services, zones, schedule, quotes, jobs, earnings, evidence</td><td>Identity, selfie, bank, address/reference, skill check</td></tr>
+      <tr><td>Service brand</td><td>Business profile, staff roster, dispatch, schedules, reports, payouts</td><td>CAC/business, principal, bank and every dispatched worker</td></tr>
+      <tr><td>Operations/admin</td><td>Approvals, matching, bookings, refunds, disputes, risk, content, reports</td><td>Role-based internal access and audit log</td></tr>
+    </table>
+    <h3>Jobs to be done</h3>
+    <ul>
+      <li><b>“Help me now”:</b> urgent repair with realistic arrival window.</li>
+      <li><b>“Help me plan”:</b> scheduled one-off service with a clear scope.</li>
+      <li><b>“Keep this handled”:</b> recurring cleaning or maintenance.</li>
+      <li><b>“Manage multiple properties”:</b> approvals, records and repeat vendors.</li>
+      <li><b>“Help my service business grow”:</b> jobs, scheduling, credibility and payment records.</li>
+    </ul>
+    <div class="note"><b>Product principle:</b> customers may browse, but booking completion—not profile views—is the value event. Every design decision should shorten the path to a safe completed job.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">03</div><h2>Launch service catalogue</h2></div></div>
+    <table>
+      <tr><th>Category</th><th>Commercial format</th><th>Why launch it</th><th>Main control</th></tr>
+      <tr><td>Cleaning</td><td>Fixed packages + recurring plans</td><td>Existing NeatNest credibility and repeat potential</td><td>Scope checklist, team size and duration</td></tr>
+      <tr><td>AC service/repair</td><td>Inspection/call-out + quote</td><td>Strong Lagos need; repeat maintenance</td><td>Diagnosis evidence and parts approval</td></tr>
+      <tr><td>Plumbing</td><td>Call-out + labour + materials</td><td>Urgent household demand</td><td>Pre-approved change orders</td></tr>
+      <tr><td>Electrical</td><td>Call-out + labour + materials</td><td>Urgent, high-value problem solving</td><td>Skills screening and safety rules</td></tr>
+      <tr><td>Appliance repair</td><td>Diagnosis + repair quote</td><td>Broad household relevance</td><td>Device details, parts and limited workmanship warranty</td></tr>
+    </table>
+    <h3>Pricing formats</h3>
+    <div class="grid3">
+      <div class="card"><h3>Fixed price</h3><p>Use when scope is repeatable: standard cleaning packages, routine AC servicing.</p></div>
+      <div class="card"><h3>Quote before booking</h3><p>Customer submits details/photos; provider quotes before payment.</p></div>
+      <div class="card"><h3>Paid inspection</h3><p>For uncertain faults. Diagnosis fee is explicit; repair quote follows.</p></div>
+    </div>
+    <h3>Marketplace rules</h3>
+    <ul>
+      <li>No hidden transport charge inside covered zones; exceptional access/parking charges must be disclosed before confirmation.</li>
+      <li>No material purchase without a customer-approved change order and receipt/evidence.</li>
+      <li>Providers may not substitute an unregistered worker.</li>
+      <li>Exact customer address appears only to the confirmed provider; provider live location is limited to an active booking.</li>
+      <li>Reviews come only from completed, platform-recorded jobs.</li>
+      <li>Repeated off-platform solicitation, fraud or unsafe conduct triggers investigation and possible removal.</li>
+    </ul>
+    <div class="note"><b>Separate future product:</b> permanent house managers, nannies, drivers and live-in staff involve recruitment and employment-placement obligations. Treat them as a later licensed staffing product—not an ordinary on-demand category.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">04</div><h2>End-to-end product experience</h2></div></div>
+    <h3>Customer journey</h3>
+    <div class="flow"><div class="step"><b>1. Request</b>Service, pin, landmark, timing, details, media</div><div class="arrow">›</div><div class="step"><b>2. Match</b>Qualified providers in the service zone</div><div class="arrow">›</div><div class="step"><b>3. Agree</b>Fixed price or accepted quotation</div><div class="arrow">›</div><div class="step"><b>4. Secure</b>Payment recorded before work</div></div>
+    <div class="flow"><div class="step"><b>5. Arrive</b>Profile, ETA, controlled location and OTP</div><div class="arrow">›</div><div class="step"><b>6. Deliver</b>Chat, checklist, approved changes</div><div class="arrow">›</div><div class="step"><b>7. Complete</b>Evidence and customer confirmation</div><div class="arrow">›</div><div class="step"><b>8. Close</b>Payout, rating, receipt and rebook</div></div>
+    <h3>Provider journey</h3>
+    <div class="flow"><div class="step"><b>Apply</b>Account and service selection</div><div class="arrow">›</div><div class="step"><b>Verify</b>Identity, skill and payout checks</div><div class="arrow">›</div><div class="step"><b>Configure</b>Zones, hours, services and prices</div><div class="arrow">›</div><div class="step"><b>Work</b>Accept, deliver, evidence and earn</div></div>
+    <h3>Location experience</h3>
+    <p>Do not begin with a theatrical “moving pins everywhere” map. Use service zones, availability, qualification and realistic travel estimates. Precise trip tracking should activate only after a provider accepts a funded booking.</p>
+    <h3>Core booking states</h3>
+    <table>
+      <tr><th>State</th><th>Meaning</th><th>Primary owner</th></tr>
+      <tr><td>Draft / requested</td><td>Customer details incomplete or awaiting responses</td><td>Customer / operations</td></tr>
+      <tr><td>Quoted / awaiting payment</td><td>Terms agreed but job not secured</td><td>Customer</td></tr>
+      <tr><td>Confirmed</td><td>Payment confirmed and provider assigned</td><td>Provider</td></tr>
+      <tr><td>En route / arrived</td><td>Active visit; OTP controls start</td><td>Provider + customer</td></tr>
+      <tr><td>In progress / change requested</td><td>Work active; price/scope changes require approval</td><td>Both parties</td></tr>
+      <tr><td>Completed / disputed</td><td>Evidence supplied; payout or review pending</td><td>Customer / operations</td></tr>
+      <tr><td>Closed / cancelled</td><td>Financial and service outcome finalised</td><td>System / operations</td></tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">05</div><h2>Trust, safety &amp; quality</h2></div><span class="priority">Core product</span></div>
+    <p class="lead">NeatNest’s strongest asset should become its verified record of who delivered what, where, when, at what agreed price, and with what outcome.</p>
+    <h3>Provider verification ladder</h3>
+    <table>
+      <tr><th>Layer</th><th>Check</th><th>Customer-facing badge</th></tr>
+      <tr><td>Identity</td><td>Consent-based NIN verification through an approved partner, selfie/liveness and phone</td><td>Identity verified</td></tr>
+      <tr><td>Payment</td><td>Bank account ownership and payout readiness</td><td>Not necessarily public</td></tr>
+      <tr><td>Reliability</td><td>Address/guarantor or references; work history where available</td><td>Reference checked</td></tr>
+      <tr><td>Capability</td><td>Interview, portfolio and practical/category assessment</td><td>Skill assessed</td></tr>
+      <tr><td>Training</td><td>Conduct, home access, communication, evidence and escalation</td><td>NeatNest trained</td></tr>
+      <tr><td>Business</td><td>CAC status, principal and worker roster for brands</td><td>Business verified</td></tr>
+    </table>
+    <h3>Safety controls</h3>
+    <div class="grid2">
+      <div class="card"><h3>Before service</h3><ul><li>Show assigned worker identity.</li><li>Mask direct contact where practical.</li><li>Share safety guidance with both parties.</li><li>Risk flag unusual bookings or account behaviour.</li></ul></div>
+      <div class="card"><h3>During and after</h3><ul><li>Arrival/departure OTP and timestamp.</li><li>Evidence for agreed checklist.</li><li>Emergency/report button and human escalation.</li><li>Hold payout when a valid dispute opens.</li></ul></div>
+    </div>
+    <h3>Quality score</h3>
+    <p>Rank providers using job-fit and evidence, not ratings alone: category qualification, distance/zone, availability, acceptance rate, on-time rate, completion rate, verified reviews, dispute rate and repeat-customer rate. New providers need a controlled probation period so established providers do not permanently dominate.</p>
+    <h3>Service recovery</h3>
+    <ol><li>Acknowledge quickly and preserve booking/chat/evidence records.</li><li>Classify: no-show, scope disagreement, poor quality, damage, safety, payment or fraud.</li><li>Pause the affected payout where contractually and operationally permitted.</li><li>Offer correction, reassignment, partial/full refund or investigation according to policy.</li><li>Record the outcome against both operational metrics and provider quality history.</li></ol>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">06</div><h2>Business model &amp; economics</h2></div></div>
+    <h3>Revenue streams</h3>
+    <table>
+      <tr><th>Stream</th><th>Recommended starting approach</th><th>Reason</th></tr>
+      <tr><td>Provider commission</td><td>12–15% of completed marketplace jobs</td><td>Aligned with successful delivery</td></tr>
+      <tr><td>Customer service/protection fee</td><td>Small transparent fee; test sensitivity</td><td>Funds support and payment handling</td></tr>
+      <tr><td>Recurring plans</td><td>Weekly/biweekly/monthly cleaning bundles</td><td>Retention and predictable demand</td></tr>
+      <tr><td>Business subscription</td><td>Later tier for property/shortlet teams</td><td>Approvals, records and multiple locations</td></tr>
+      <tr><td>Inspection/call-out</td><td>Clear provider fee for uncertain repairs</td><td>Compensates diagnosis and travel</td></tr>
+    </table>
+    <h3>Illustrative transaction economics</h3>
+    <p class="small">Example only. Fees, taxes, refunds, incentives and payment charges require live commercial validation.</p>
+    <table>
+      <tr><th>Example booking</th><th>Amount</th><th>Illustrative calculation</th></tr>
+      <tr><td>Customer service value (GMV)</td><td>₦25,000</td><td>Agreed job price</td></tr>
+      <tr><td>Provider commission at 15%</td><td>₦3,750</td><td>Platform gross revenue before costs</td></tr>
+      <tr><td>Customer protection fee at 3%</td><td>₦750</td><td>If testing this pricing model</td></tr>
+      <tr><td><b>Gross platform revenue</b></td><td><b>₦4,500</b></td><td><b>18% blended take rate</b></td></tr>
+      <tr><td>Variable costs</td><td>To validate</td><td>Payment, verification allocation, support, refunds, promotions</td></tr>
+      <tr><td>Contribution margin</td><td>To validate</td><td>Gross platform revenue less variable costs</td></tr>
+    </table>
+    <h3>Scenario model</h3>
+    <table>
+      <tr><th>Monthly stage</th><th>Completed jobs</th><th>Average GMV</th><th>Monthly GMV</th><th>Revenue at 15%</th></tr>
+      <tr><td>Pilot</td><td>150</td><td>₦25,000</td><td>₦3,750,000</td><td>₦562,500</td></tr>
+      <tr><td>Early traction</td><td>500</td><td>₦25,000</td><td>₦12,500,000</td><td>₦1,875,000</td></tr>
+      <tr><td>Dense corridor</td><td>1,500</td><td>₦27,500</td><td>₦41,250,000</td><td>₦6,187,500</td></tr>
+    </table>
+    <div class="note"><b>Interpret correctly:</b> commission revenue is not profit. Payroll, field operations, acquisition, verification, customer support, insurance, refunds, technology and taxes must still be paid. Set targets using contribution margin and repeat rate, not GMV alone.</div>
+    <h3>Commercial rules</h3>
+    <ul><li>Never hide commission from providers.</li><li>Avoid large application fees; quality supply is an asset, not a lead to exploit.</li><li>Set category-specific minimum job values so transport does not erase provider earnings.</li><li>Reward repeat reliability with better ranking and lower operational friction—not unverified claims.</li></ul>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">07</div><h2>Lagos operations model</h2></div></div>
+    <h3>Operating model during the pilot</h3>
+    <p>Use technology for records and consistency, while a human operations desk assists matching, confirms exceptions, monitors arrivals and resolves problems. Automate only after patterns are understood.</p>
+    <table>
+      <tr><th>Function</th><th>Daily responsibility</th><th>Initial mode</th></tr>
+      <tr><td>Provider operations</td><td>Recruit, verify, train, activate, coach, suspend</td><td>Manual workflow + admin records</td></tr>
+      <tr><td>Booking operations</td><td>Monitor supply, match exceptions, track late jobs</td><td>Human-assisted dispatch</td></tr>
+      <tr><td>Customer support</td><td>WhatsApp/phone/in-app support, refunds and service recovery</td><td>Extended service hours</td></tr>
+      <tr><td>Quality</td><td>Review evidence, audit ratings, investigate repeat failures</td><td>Checklist and sampling</td></tr>
+      <tr><td>Finance</td><td>Reconcile collections, commissions, payouts and refunds</td><td>Daily reconciliation</td></tr>
+    </table>
+    <h3>Service-zone controls</h3>
+    <ul><li>Each provider selects zones and working hours; NeatNest approves realistic coverage.</li><li>Quote screens must separate labour, materials and authorised extras.</li><li>ETA is a range, not an exact promise. Weather, traffic and estate access are captured as delay reasons.</li><li>Providers confirm tools/parts requirements before travelling where possible.</li><li>Jobs crossing zones can carry a disclosed mobility surcharge or remain unavailable.</li></ul>
+    <h3>Provider lifecycle</h3>
+    <div class="flow"><div class="step"><b>Sourced</b>Referral, association, brand or field recruitment</div><div class="arrow">›</div><div class="step"><b>Screened</b>Documents, interview and category test</div><div class="arrow">›</div><div class="step"><b>Probation</b>Limited jobs with closer review</div><div class="arrow">›</div><div class="step"><b>Active</b>Performance-based access</div></div>
+    <p>Maintain backup coverage in every category and zone. One provider per category is not a marketplace; it is a fragile subcontracting arrangement.</p>
+    <h3>Customer support standards to test</h3>
+    <div class="grid4">
+      <div class="card stat"><b>&lt;5 min</b><span>Urgent issue acknowledgement during service hours</span></div>
+      <div class="card stat"><b>&lt;15 min</b><span>Late-arrival intervention</span></div>
+      <div class="card stat"><b>Same day</b><span>Ordinary complaint first decision target</span></div>
+      <div class="card stat"><b>100%</b><span>Safety reports escalated immediately</span></div>
+    </div>
+  </section>
+
+  <section class="section compact">
+    <div class="section-head"><div><div class="section-no">08</div><h2>Development plan</h2></div><span class="priority">Web-first</span></div>
+    <p class="lead">Build a responsive progressive web application first. Lagos customers and providers can use it from a browser or install it to their home screen, while the team avoids maintaining separate iOS and Android applications before product-market fit.</p>
+    <h3>MVP modules</h3>
+    <div class="grid2">
+      <div class="card"><h3>Customer product</h3><ul><li>Authentication and profile</li><li>Service catalogue and request wizard</li><li>Address, landmark and map pin</li><li>Provider match/quote selection</li><li>Booking, payment and receipt</li><li>Status, chat/updates and support</li><li>Completion, review, dispute and rebook</li></ul></div>
+      <div class="card"><h3>Provider product</h3><ul><li>Application and verification status</li><li>Services, zones, pricing and availability</li><li>Job feed, acceptance and quotations</li><li>Navigation/ETA and OTP check-in</li><li>Change order and completion evidence</li><li>Earnings, payout and performance</li></ul></div>
+      <div class="card"><h3>Brand workspace</h3><ul><li>Business verification</li><li>Worker roster and assignment</li><li>Shared schedule</li><li>Job and payout reporting</li><li>Per-worker delivery history</li></ul></div>
+      <div class="card"><h3>Operations console</h3><ul><li>Provider review and badges</li><li>Booking/dispatch overview</li><li>Payments, payouts and refunds</li><li>Disputes and incident casework</li><li>Service/zone configuration</li><li>Audit logs and analytics</li></ul></div>
+    </div>
+    <h3>Recommended architecture</h3>
+    <table>
+      <tr><th>Layer</th><th>Recommendation</th><th>Notes</th></tr>
+      <tr><td>Experience</td><td>Responsive React/Next.js-style PWA</td><td>Fast web release; mobile installation; accessible low-bandwidth UX</td></tr>
+      <tr><td>Backend</td><td>Modular API with role-based access</td><td>Customers, providers, brands, staff, booking state machine</td></tr>
+      <tr><td>Data</td><td>PostgreSQL + object storage</td><td>Transactional records and private evidence/documents</td></tr>
+      <tr><td>Realtime/jobs</td><td>Notifications + background job queue</td><td>Booking events, reminders, payouts, moderation</td></tr>
+      <tr><td>Maps</td><td>Geocoding, zones and routing provider</td><td>Keep provider/customer coordinates private and access-controlled</td></tr>
+      <tr><td>Payments</td><td>Nigerian gateway supporting marketplace settlement</td><td>Use provider/subaccount onboarding and verified webhooks</td></tr>
+      <tr><td>Identity</td><td>Approved NINAuth verification partner</td><td>Explicit consent, least-data retention, auditable access</td></tr>
+      <tr><td>Observability</td><td>Error, audit, performance and business-event tracking</td><td>Bookings and money require traceability</td></tr>
+    </table>
+    <h3>Non-functional requirements</h3>
+    <ul><li>Encrypt data in transit and at rest; protect documents from public URLs.</li><li>Role-based permissions, staff MFA and auditable sensitive actions.</li><li>Idempotent payment webhooks and daily financial reconciliation.</li><li>Backups, tested restoration and defined incident response.</li><li>Low-bandwidth pages, compressed media and resilient upload retries.</li><li>Privacy controls for location, identity documents and retention.</li></ul>
+    <div class="note"><b>Do not build in MVP:</b> nationwide coverage, AI matching theatre, bidding auctions across dozens of providers, native apps, complex loyalty currency, permanent staffing/payroll, or fully automated dispute decisions.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">09</div><h2>Roadmap, team &amp; budget</h2></div></div>
+    <div class="phase"><span class="time">Weeks 1–3</span><h3>Discovery and operating design</h3><p>Interview 15–20 customers, 15–20 providers and 5–10 property operators. Define service scopes, zone economics, cancellation/refund rules, verification, support playbooks, data map and prototype.</p></div>
+    <div class="phase"><span class="time">Weeks 4–7</span><h3>Concierge pilot</h3><p>Run real bookings using the current website, structured forms, WhatsApp and an internal tracker. Validate pricing, response time, transport, no-shows, quality and disputes before major engineering.</p></div>
+    <div class="phase"><span class="time">Weeks 6–15</span><h3>Marketplace MVP build</h3><p>Develop customer, provider and operations experiences; payment/verification integrations; notifications; reporting; security review and user acceptance testing.</p></div>
+    <div class="phase"><span class="time">Weeks 16–19</span><h3>Controlled beta</h3><p>Invite existing customers and selected properties. Cap daily volume, keep manual oversight, fix fulfilment and financial reconciliation issues.</p></div>
+    <div class="phase"><span class="time">Months 6–9</span><h3>Density and retention</h3><p>Add recurring plans, brand workspace improvements, provider performance tools and the first expansion zone only when service targets hold.</p></div>
+    <h3>Lean launch team</h3>
+    <table>
+      <tr><th>Role</th><th>Core ownership</th></tr>
+      <tr><td>Founder / general manager</td><td>Strategy, partnerships, unit economics, culture and escalation</td></tr>
+      <tr><td>Product/engineering lead</td><td>Product delivery, architecture, data and vendors</td></tr>
+      <tr><td>Product designer / researcher</td><td>Flows, usability, service design and content</td></tr>
+      <tr><td>1–2 software engineers</td><td>Web product, backend, integrations and testing</td></tr>
+      <tr><td>Provider operations lead</td><td>Supply recruitment, verification, training and quality</td></tr>
+      <tr><td>Customer operations associate</td><td>Bookings, support, recovery and reconciliation assistance</td></tr>
+      <tr><td>Fractional specialists</td><td>Legal/compliance, finance/tax, security and field assessment</td></tr>
+    </table>
+    <h3>Indicative planning envelope</h3>
+    <p class="small">Illustrative Nigerian startup ranges, not vendor quotations. Obtain at least three scoped quotes and keep contingency.</p>
+    <table>
+      <tr><th>Workstream</th><th>Lean range</th><th>Includes</th></tr>
+      <tr><td>Discovery, service design and prototype</td><td>₦1.5m–₦3.5m</td><td>Research, policies, UX and operating blueprint</td></tr>
+      <tr><td>MVP design and engineering</td><td>₦8m–₦20m</td><td>Responsive products, backend, admin, QA and integrations</td></tr>
+      <tr><td>Legal, privacy and commercial setup</td><td>₦1m–₦3m</td><td>Contracts, policies, compliance review and registrations</td></tr>
+      <tr><td>Provider onboarding and pilot operations</td><td>₦2m–₦5m</td><td>Recruitment, assessments, field checks, training and support</td></tr>
+      <tr><td>Launch growth and partnerships</td><td>₦2m–₦6m</td><td>Community activation, property partnerships and referral testing</td></tr>
+      <tr><td>Infrastructure/tools for first 6 months</td><td>₦1m–₦3m</td><td>Hosting, maps, messaging, verification and support tools</td></tr>
+      <tr><td>Contingency</td><td>15–20%</td><td>Integration, compliance and operational surprises</td></tr>
+    </table>
+    <p><b>Lean total planning range:</b> approximately ₦18m–₦48m including contingency, depending heavily on team model and how much is validated manually before software build. A concierge pilot can start far below this; the range represents a professional marketplace MVP plus launch operations.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">10</div><h2>Go-to-market plan</h2></div></div>
+    <h3>Supply before broad demand</h3>
+    <p>Build enough qualified coverage in each live zone and category before advertising it. Recruit through trusted referrals, trade groups, service brands, training centres and direct field sourcing. Give providers real expectations on job flow—never promise guaranteed income.</p>
+    <h3>Initial demand channels</h3>
+    <div class="grid2">
+      <div class="card"><h3>High-intent partnerships</h3><ul><li>Shortlet operators and hosts</li><li>Estate/facility managers</li><li>Property agents and landlords</li><li>Small offices, salons and studios</li><li>Resident associations</li></ul></div>
+      <div class="card"><h3>Trust-led acquisition</h3><ul><li>Existing NeatNest cleaning customers</li><li>Customer/provider referrals</li><li>Local search and service pages</li><li>WhatsApp community introductions</li><li>Before/after stories with consent</li></ul></div>
+    </div>
+    <h3>Launch offer design</h3>
+    <ul><li>First booking benefit should encourage trial without destroying provider earnings.</li><li>Referral credit becomes valid only after a completed, non-refunded booking.</li><li>Offer property operators a small controlled pilot rather than a long free contract.</li><li>Use service guarantees with precise limits and exclusions; avoid vague “100% guaranteed” claims.</li></ul>
+    <h3>Message hierarchy</h3>
+    <ol><li><b>Outcome:</b> get your home service handled.</li><li><b>Trust:</b> see who is coming and how they were checked.</li><li><b>Clarity:</b> agree scope and cost before work.</li><li><b>Accountability:</b> pay, document and resolve through NeatNest.</li></ol>
+    <div class="callout"><strong>Recommended headline:</strong> Trusted home services across Lagos.<br/><strong>Supporting line:</strong> Book verified professionals, agree the details upfront, and get support from request to completion.</div>
+    <h3>90-day launch cadence</h3>
+    <table>
+      <tr><th>Period</th><th>Objective</th><th>Primary action</th></tr>
+      <tr><td>Days 1–30</td><td>Learn</td><td>Interviews, provider recruitment, service standards, concierge bookings</td></tr>
+      <tr><td>Days 31–60</td><td>Prove</td><td>Repeat bookings, property pilots, refine pricing and recovery</td></tr>
+      <tr><td>Days 61–90</td><td>Prepare to scale</td><td>Document playbooks, validate economics, finalize MVP scope</td></tr>
+    </table>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">11</div><h2>Metrics, risks &amp; controls</h2></div></div>
+    <h3>North-star and scorecard</h3>
+    <p><b>North-star metric:</b> successfully completed, non-disputed bookings per active service zone—with repeat bookings reported separately.</p>
+    <table>
+      <tr><th>Area</th><th>Metrics</th><th>Early target to validate</th></tr>
+      <tr><td>Demand</td><td>Request-to-paid conversion, acquisition cost, repeat rate</td><td>Set after first 100 qualified requests</td></tr>
+      <tr><td>Supply</td><td>Active providers, acceptance, availability, earnings</td><td>Avoid oversupply and provider inactivity</td></tr>
+      <tr><td>Fulfilment</td><td>Fill rate, arrival time, completion, cancellation/no-show</td><td>≥85% fulfilment before geographic expansion</td></tr>
+      <tr><td>Quality</td><td>Ratings, rework, dispute, refund, repeat provider selection</td><td>Trend by category and provider cohort</td></tr>
+      <tr><td>Economics</td><td>GMV, take rate, variable cost, contribution margin, payback</td><td>Positive contribution path before paid scale</td></tr>
+      <tr><td>Trust</td><td>Verification completion, incidents, resolution time</td><td>100% assigned workers recorded</td></tr>
+    </table>
+    <h3>Risk register</h3>
+    <table>
+      <tr><th>Risk</th><th>Impact</th><th>Primary control</th></tr>
+      <tr><td>Provider no-show or lateness</td><td>Loss of trust</td><td>Availability discipline, ETA monitoring, backup providers, penalties/rewards</td></tr>
+      <tr><td>Price changes on site</td><td>Disputes and off-platform payment</td><td>Itemised quote and customer-approved change order</td></tr>
+      <tr><td>Damage, theft or safety allegation</td><td>Severe customer/provider harm</td><td>Verification, records, incident response, insurance exploration, legal process</td></tr>
+      <tr><td>Weak provider economics</td><td>Churn and poor service</td><td>Zone density, minimum values, transparent commission and travel rules</td></tr>
+      <tr><td>Payment/refund mismatch</td><td>Financial loss</td><td>Webhook controls, ledger, reconciliation and restricted refund permissions</td></tr>
+      <tr><td>Data breach/location misuse</td><td>Safety, legal and reputational harm</td><td>Least access, encryption, retention policy, logging and incident plan</td></tr>
+      <tr><td>Premature expansion</td><td>Low fulfilment and high cost</td><td>Zone-gate metrics and category-level capacity planning</td></tr>
+      <tr><td>Provider/customer disintermediation</td><td>Lost revenue and protection</td><td>Convenience, records, guarantees, loyalty and fair pricing—not lock-in alone</td></tr>
+    </table>
+    <div class="note"><b>Kill criteria:</b> pause paid acquisition or geographic expansion if fulfilment, dispute rates, provider earnings or contribution economics worsen. Growth cannot compensate for an unreliable service loop.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">12</div><h2>Compliance &amp; next 30 days</h2></div></div>
+    <h3>Launch compliance checklist</h3>
+    <ul>
+      <li><span class="check">✓</span> Confirm suitable CAC company structure, objects and contracts.</li>
+      <li><span class="check">✓</span> Obtain Nigerian legal advice on marketplace/provider classification, consumer terms, liability and Lagos-specific obligations.</li>
+      <li><span class="check">✓</span> Map personal data; establish lawful basis/consent, privacy notice, retention, access controls and incident process under the Nigeria Data Protection Act.</li>
+      <li><span class="check">✓</span> Contract an approved NINAuth verification partner; NIN verification supplements rather than replaces broader checks.</li>
+      <li><span class="check">✓</span> Complete payment-gateway marketplace/subaccount due diligence and define refunds, chargebacks and settlement.</li>
+      <li><span class="check">✓</span> Review tax treatment, invoicing, commissions and financial records with a Nigerian accountant.</li>
+      <li><span class="check">✓</span> Explore public liability, professional/workmanship and accident cover appropriate to the operating model.</li>
+      <li><span class="check">✓</span> Do not launch permanent domestic-worker placement until recruiter-licensing requirements are reviewed and satisfied.</li>
+    </ul>
+    <h3>30-day action plan</h3>
+    <table>
+      <tr><th>Week</th><th>Decisions and deliverables</th><th>Exit evidence</th></tr>
+      <tr><td>1</td><td>Choose pilot corridor; appoint owner; draft five service scopes; define research sample</td><td>One-page pilot charter and interview scripts</td></tr>
+      <tr><td>2</td><td>Interview demand and supply; map prices/travel; shortlist payment, identity and map vendors</td><td>Evidence log and revised assumptions</td></tr>
+      <tr><td>3</td><td>Draft policies, provider scorecard and operations playbooks; recruit first provider cohort</td><td>10+ screen-passed providers and test jobs</td></tr>
+      <tr><td>4</td><td>Run concierge bookings; reconcile money; review incidents; freeze MVP scope</td><td>Completed-job evidence and go/no-go review</td></tr>
+    </table>
+    <h3>Decision gates before software build</h3>
+    <ol><li>Can NeatNest recruit reliable professionals in every pilot category?</li><li>Will customers pay a price that supports provider earnings and marketplace costs?</li><li>Can a request be filled within a commercially acceptable time?</li><li>Can the team resolve ordinary failures consistently?</li><li>Do at least some customers return without heavy discounts?</li></ol>
+    <div class="callout"><strong>Final recommendation:</strong> begin operating the marketplace manually before fully automating it. Thirty well-managed real bookings will reveal more than months of speculative feature development.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">Appendix</div><h2>Sources &amp; planning notes</h2></div></div>
+    <h3>Primary and product references</h3>
+    <ul>
+      <li>Nigeria Data Protection Commission, <a href="https://ndpc.gov.ng/faqs/">Nigeria Data Protection Act FAQs</a>.</li>
+      <li>NIMC NINAuth, <a href="https://ninauth.nimc.gov.ng/enterprises">enterprise verification guidance</a> and approved verification-partner model.</li>
+      <li>Federal Ministry of Labour and Employment, <a href="https://labour.gov.ng/recruiters-licence/">Recruiter’s Licence requirements</a> and <a href="https://labour.gov.ng/professional-operations-departments/employment-and-wages/">Employment and Wages responsibilities</a>.</li>
+      <li>Corporate Affairs Commission, <a href="https://cac.gov.ng/services/company-registration">company registration guidance</a>.</li>
+      <li>Paystack, <a href="https://paystack.com/docs/payments/split-payments/">Split Payments documentation</a>.</li>
+      <li>Flutterwave, <a href="https://developer.flutterwave.com/docs/split-payments">Split Payments documentation</a>, including marketplace vetting and chargeback responsibility.</li>
+      <li>Comparable product review: <a href="https://www.servika.com.ng/product">Servika</a>, <a href="https://handitaskng.com/">HandiTask</a>, <a href="https://www.near-u.ng/">Near-U</a> and <a href="https://sortam.com/">SortAm</a>.</li>
+    </ul>
+    <h3>Important limitations</h3>
+    <p>This document is a product and business-planning blueprint. It is not legal, tax, investment or insurance advice. Regulations, vendor commercial terms and operating costs can change. NeatNest should verify them directly with qualified Nigerian advisers and vendors before launch.</p>
+    <p>All revenue examples and budget ranges are assumptions created for planning. They do not constitute forecasts or guarantees. Replace them with quotations and pilot evidence before fundraising or contractual commitments.</p>
+    <h3>Immediate founder decisions</h3>
+    <div class="grid2">
+      <div class="card"><h3>Decide now</h3><ul><li>Pilot corridor</li><li>Five launch services</li><li>Concierge-pilot owner</li><li>Initial operating budget</li><li>Brand promise and quality threshold</li></ul></div>
+      <div class="card"><h3>Decide after evidence</h3><ul><li>Final commission and fees</li><li>Exact technology stack/vendor</li><li>Expansion neighbourhoods</li><li>Native mobile applications</li><li>Permanent staffing product</li></ul></div>
+    </div>
+    <div class="callout" style="margin-top:24px"><strong>NeatNest Services</strong><br/>Spotless care for every space.<br/><br/>Proposed marketplace promise: <b>Trusted home services across Lagos.</b></div>
+    <div class="footer-note">Prepared 25 October 2026 · Version 1.0 · NeatNest Services, Lagos-first marketplace plan</div>
+  </section>
+</body>
+</html>

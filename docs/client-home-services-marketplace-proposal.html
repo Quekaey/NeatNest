@@ -1,0 +1,345 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Home Services Marketplace — Client Development & Business Proposal</title>
+  <style>
+    @page { size:A4; margin:14mm 14mm 16mm; }
+    * { box-sizing:border-box; }
+    :root { --ink:#17211f; --muted:#596762; --paper:#f6f8f6; --teal:#123f3a; --teal2:#1f5e55; --sage:#dce5d6; --gold:#c3a46d; --line:#dce3df; --clay:#876b3d; }
+    html { font-size:10.3pt; }
+    body { margin:0; color:var(--ink); font-family:Inter,"Segoe UI",Arial,sans-serif; line-height:1.46; }
+    h1,h2,h3,p { margin-top:0; }
+    h1,h2 { font-family:Georgia,"Times New Roman",serif; color:var(--teal); }
+    h1 { font-size:29pt; line-height:1.04; letter-spacing:-.5px; margin-bottom:12px; }
+    h2 { font-size:20pt; line-height:1.12; margin-bottom:9px; }
+    h3 { font-size:12pt; color:var(--teal); margin:13px 0 5px; }
+    p { margin-bottom:7px; }
+    ul,ol { margin:5px 0 9px 18px; padding:0; }
+    li { margin:2px 0; }
+    .cover { min-height:268mm; margin:-14mm -14mm -16mm; padding:21mm 18mm; color:white; background:linear-gradient(145deg,var(--teal) 0 68%,#0b2f2b 68%); position:relative; overflow:hidden; page-break-after:always; }
+    .cover:after { content:""; position:absolute; width:155mm; height:155mm; right:-66mm; bottom:-45mm; border-radius:50%; border:1px solid rgba(255,255,255,.17); box-shadow:0 0 0 25mm rgba(255,255,255,.035),0 0 0 49mm rgba(255,255,255,.023); }
+    .mark { width:42px; height:42px; border:1px solid rgba(255,255,255,.5); border-radius:50%; display:flex; align-items:center; justify-content:center; color:#f1ddad; font-family:Georgia,serif; font-size:20pt; }
+    .brand { display:flex; gap:10px; align-items:center; position:relative; z-index:2; }
+    .brand strong { font-family:Georgia,serif; font-size:17pt; }
+    .cover-main { margin-top:45mm; max-width:150mm; position:relative; z-index:2; }
+    .cover h1 { color:white; font-size:36pt; }
+    .cover .lead { font-size:14pt; color:#edf4f1; max-width:130mm; line-height:1.42; }
+    .kicker,.eyebrow { text-transform:uppercase; letter-spacing:1.7px; font-size:8pt; font-weight:800; color:var(--clay); }
+    .cover .kicker { color:#e3d2a5; }
+    .cover-meta { position:absolute; bottom:19mm; left:18mm; z-index:2; color:#dce9e4; font-size:9.2pt; }
+    .cover-meta b { color:white; }
+    .section { page-break-before:always; }
+    .section-head { display:flex; justify-content:space-between; align-items:flex-end; border-bottom:2px solid var(--gold); padding-bottom:7px; margin-bottom:13px; }
+    .section-head h2 { margin:0; }
+    .section-no { color:var(--clay); text-transform:uppercase; letter-spacing:1.4px; font-size:8pt; font-weight:800; }
+    .lead { font-size:11.8pt; line-height:1.5; color:#374640; }
+    .callout { background:var(--teal); color:white; padding:13px 15px; border-radius:9px; margin:11px 0; }
+    .callout strong { color:#f1ddad; }
+    .note { background:#fbfaf6; border-left:4px solid var(--gold); padding:9px 11px; margin:9px 0; }
+    .grid2,.grid3,.grid4 { display:grid; gap:9px; margin:9px 0; }
+    .grid2 { grid-template-columns:1fr 1fr; }
+    .grid3 { grid-template-columns:repeat(3,1fr); }
+    .grid4 { grid-template-columns:repeat(4,1fr); }
+    .card { border:1px solid var(--line); border-radius:8px; padding:10px; break-inside:avoid; }
+    .card h3 { margin-top:0; }
+    .stat { background:var(--paper); border-top:3px solid var(--teal2); }
+    .stat b { display:block; color:var(--teal); font-family:Georgia,serif; font-size:18pt; }
+    table { width:100%; border-collapse:collapse; font-size:9pt; margin:8px 0 12px; }
+    th { background:var(--teal); color:white; text-align:left; padding:7px 8px; }
+    td { padding:6px 8px; border-bottom:1px solid var(--line); vertical-align:top; }
+    tr { break-inside:avoid; }
+    tr:nth-child(even) td { background:#f8faf8; }
+    .small { font-size:8.3pt; color:var(--muted); }
+    .tag { display:inline-block; padding:2px 7px; border:1px solid var(--gold); border-radius:20px; color:var(--clay); font-size:7.5pt; font-weight:800; }
+    .flow { display:flex; gap:5px; margin:10px 0; }
+    .step { flex:1; padding:8px; border:1px solid var(--line); border-radius:7px; background:var(--paper); font-size:8.5pt; }
+    .step b { display:block; color:var(--teal); margin-bottom:2px; }
+    .arrow { align-self:center; color:var(--gold); font-weight:900; }
+    .phase { border-left:4px solid var(--teal2); padding-left:11px; margin:10px 0; break-inside:avoid; }
+    .phase b:first-child { display:inline-block; background:var(--sage); color:var(--teal); border-radius:20px; padding:3px 7px; font-size:8pt; }
+    .package { border-top:4px solid var(--teal2); }
+    .package.featured { border-color:var(--gold); background:#fbfaf6; }
+    .price { font-family:Georgia,serif; font-size:18pt; color:var(--teal); margin:4px 0 7px; }
+    .sign { height:30px; border-bottom:1px solid #73817c; margin-top:20px; }
+    .toc td { border-bottom:1px dotted #b8c1bd; padding:7px 2px; }
+    .toc td:last-child { text-align:right; font-weight:700; color:var(--clay); }
+    .footer-note { border-top:1px solid var(--line); margin-top:15px; padding-top:6px; color:var(--muted); font-size:8pt; }
+  </style>
+</head>
+<body>
+  <section class="cover">
+    <div class="brand"><span class="mark">H</span><strong>[Your Company]</strong></div>
+    <div class="cover-main">
+      <p class="kicker">Client development &amp; business proposal</p>
+      <h1>Home Services<br/>Marketplace</h1>
+      <p class="lead">A complete product, operations and launch blueprint for building a trusted platform that connects customers with verified local service professionals.</p>
+    </div>
+    <div class="cover-meta"><b>Prepared for:</b> [Client / Company Name]<br/><b>Prepared by:</b> [Your Name / Company]<br/><b>Date:</b> [Insert date] &nbsp; · &nbsp; <b>Validity:</b> 30 days</div>
+  </section>
+
+  <section>
+    <p class="eyebrow">Executive proposal</p>
+    <h1 style="font-size:27pt">A marketplace business—not merely a website</h1>
+    <p class="lead">The proposed platform will allow households and businesses to discover, book, pay and manage verified service professionals, while giving independent providers and service companies the tools to receive jobs, coordinate work and build credible delivery histories.</p>
+    <div class="callout"><strong>Our approach:</strong> validate the operating model first, build the focused marketplace MVP second, and expand only after service quality, repeat usage and transaction economics are proven.</div>
+    <div class="grid3">
+      <div class="card stat"><b>3 products</b><span>Customer, provider/brand and operations experiences</span></div>
+      <div class="card stat"><b>4 phases</b><span>Discovery, pilot, MVP and controlled launch</span></div>
+      <div class="card stat"><b>14–20 weeks</b><span>Indicative path to a controlled marketplace release</span></div>
+    </div>
+    <h3>Business objective</h3>
+    <p>Create a trusted transaction layer between people who need home services and professionals capable of delivering them. The platform will make identity, scope, price, booking status, service evidence, payment and support visible and manageable.</p>
+    <h3>Recommended launch principle</h3>
+    <p>Begin with a limited geography and four to six high-demand categories. Build provider density, fulfilment reliability and customer trust before adding new locations or dozens of services.</p>
+    <h3>Expected project outcomes</h3>
+    <ul><li>A validated business and operating model.</li><li>A launch-ready marketplace product with role-specific experiences.</li><li>Provider onboarding, verification and quality-control processes.</li><li>Booking, quotation, payment, completion and dispute workflows.</li><li>A measurable go-to-market plan and expansion framework.</li></ul>
+    <div class="footer-note">Confidential proposal · Customise all bracketed fields before sharing with a client.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">Contents</div><h2>Proposal structure</h2></div></div>
+    <table class="toc">
+      <tr><td>1. Opportunity and proposed solution</td><td>Business concept</td></tr>
+      <tr><td>2. Marketplace users and workflows</td><td>Product model</td></tr>
+      <tr><td>3. Recommended MVP scope</td><td>Development</td></tr>
+      <tr><td>4. Trust, operations and service quality</td><td>Delivery model</td></tr>
+      <tr><td>5. Business and revenue model</td><td>Commercial model</td></tr>
+      <tr><td>6. Technology and security approach</td><td>Architecture</td></tr>
+      <tr><td>7. Delivery roadmap and governance</td><td>Execution</td></tr>
+      <tr><td>8. Engagement options and investment</td><td>Commercial proposal</td></tr>
+      <tr><td>9. Responsibilities, assumptions and exclusions</td><td>Working terms</td></tr>
+      <tr><td>10. Success measures and next steps</td><td>Decision</td></tr>
+    </table>
+    <div class="note"><b>How to use this document:</b> replace the cover placeholders, choose the relevant engagement option, adjust the investment figures to the final scope, and attach your contract/payment schedule before sending.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">01</div><h2>Opportunity &amp; proposed solution</h2></div><span class="tag">Strategy</span></div>
+    <p class="lead">The market problem is not a lack of service providers. It is the lack of dependable discovery, transparent agreements and accountability around work performed inside homes and commercial properties.</p>
+    <div class="grid2">
+      <div class="card"><h3>Customer problems</h3><ul><li>Unverified referrals and inconsistent quality</li><li>Unclear or changing prices</li><li>Late arrival and no-shows</li><li>Safety concerns inside the property</li><li>No structured complaint or refund process</li></ul></div>
+      <div class="card"><h3>Provider problems</h3><ul><li>Unpredictable job flow</li><li>Difficulty proving credibility</li><li>Customer cancellation and payment delays</li><li>Travel cost and poor job information</li><li>Limited scheduling and business tools</li></ul></div>
+    </div>
+    <h3>Proposed product</h3>
+    <p>A managed home-services marketplace connecting customers to verified independent professionals and registered service brands. The platform will support service discovery, job requests, matching, quotations, scheduling, payment, status tracking, completion evidence, ratings, payouts and dispute handling.</p>
+    <h3>Recommended launch services</h3>
+    <table>
+      <tr><th>Category</th><th>Commercial model</th><th>Why it works</th></tr>
+      <tr><td>Cleaning</td><td>Fixed packages and recurring plans</td><td>Repeat usage and predictable scope</td></tr>
+      <tr><td>AC servicing/repair</td><td>Routine price or diagnosis + quotation</td><td>Frequent urban-property requirement</td></tr>
+      <tr><td>Plumbing</td><td>Call-out, labour and approved materials</td><td>Urgent demand and clear local matching</td></tr>
+      <tr><td>Electrical work</td><td>Assessment and approved quotation</td><td>High customer need; strong trust requirement</td></tr>
+      <tr><td>Appliance repair</td><td>Diagnosis and repair quotation</td><td>Broad household relevance</td></tr>
+    </table>
+    <div class="note"><b>Scope rule:</b> permanent domestic staffing—such as live-in housekeepers, nannies and drivers—should be treated as a later recruitment product with separate legal, safeguarding and operational requirements.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">02</div><h2>Users &amp; core workflows</h2></div></div>
+    <div class="grid3">
+      <div class="card"><h3>Customer</h3><p>Requests a service, selects or receives a match, accepts terms, pays, tracks delivery and reviews the outcome.</p></div>
+      <div class="card"><h3>Professional / brand</h3><p>Completes verification, configures services and zones, receives work, submits quotes and earns through completed jobs.</p></div>
+      <div class="card"><h3>Platform operations</h3><p>Approves providers, monitors bookings and money, resolves incidents and manages marketplace quality.</p></div>
+    </div>
+    <h3>Customer booking flow</h3>
+    <div class="flow"><div class="step"><b>Request</b>Service, location, time, details and media</div><div class="arrow">›</div><div class="step"><b>Match</b>Qualified nearby provider or shortlist</div><div class="arrow">›</div><div class="step"><b>Agree</b>Fixed price or accepted quotation</div><div class="arrow">›</div><div class="step"><b>Pay</b>Secure transaction and confirmation</div></div>
+    <div class="flow"><div class="step"><b>Arrive</b>Provider profile, ETA and OTP</div><div class="arrow">›</div><div class="step"><b>Deliver</b>Checklist, updates and approved changes</div><div class="arrow">›</div><div class="step"><b>Complete</b>Evidence and customer approval</div><div class="arrow">›</div><div class="step"><b>Close</b>Payout, review, support and rebooking</div></div>
+    <h3>Provider onboarding flow</h3>
+    <ol><li>Create account and choose individual or business profile.</li><li>Select services, experience, service zones and availability.</li><li>Provide consent-based identity, banking and supporting information.</li><li>Complete category screening, interview or practical assessment.</li><li>Receive approval status and complete service-conduct orientation.</li><li>Begin with a probationary job allocation and quality monitoring.</li></ol>
+    <h3>Service-brand capabilities</h3>
+    <p>Registered businesses require a worker roster, staff assignment, schedule view, job history and centralized settlement. Customers should see both the brand and the actual person assigned to enter their property.</p>
+    <div class="callout"><strong>Product principle:</strong> exact location and personal documents must remain protected. Reveal only the information required for an active, authorised booking.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">03</div><h2>Recommended MVP scope</h2></div><span class="tag">Build</span></div>
+    <div class="grid2">
+      <div class="card"><h3>Customer application</h3><ul><li>Account and profile</li><li>Service catalogue and guided request</li><li>Address, landmark and map pin</li><li>Quotes and provider selection</li><li>Booking, payment and receipts</li><li>Status updates and support</li><li>Completion, ratings, disputes and rebook</li></ul></div>
+      <div class="card"><h3>Provider application</h3><ul><li>Application and verification status</li><li>Services, zones and availability</li><li>Job invitations and acceptance</li><li>Quotation and change requests</li><li>Arrival OTP and job checklist</li><li>Completion evidence</li><li>Earnings, payouts and performance</li></ul></div>
+      <div class="card"><h3>Business workspace</h3><ul><li>Business verification</li><li>Worker roster</li><li>Worker assignment</li><li>Shared job schedule</li><li>Job and settlement reports</li></ul></div>
+      <div class="card"><h3>Operations dashboard</h3><ul><li>Provider review and approval</li><li>Booking and exception monitoring</li><li>Payments, payouts and refunds</li><li>Dispute/incident case management</li><li>Service, price and zone controls</li><li>Audit records and analytics</li></ul></div>
+    </div>
+    <h3>Shared platform capabilities</h3>
+    <table>
+      <tr><th>Capability</th><th>MVP requirement</th></tr>
+      <tr><td>Authentication</td><td>Role-aware access, phone/email verification and secure staff access</td></tr>
+      <tr><td>Notifications</td><td>In-app plus selected email, SMS or WhatsApp operational messages</td></tr>
+      <tr><td>Location</td><td>Service zones, geocoding, approximate matching and active-job ETA</td></tr>
+      <tr><td>Payments</td><td>Gateway checkout, verified webhooks, platform fee, settlement and reconciliation</td></tr>
+      <tr><td>Evidence</td><td>Controlled photo/document upload and access</td></tr>
+      <tr><td>Analytics</td><td>Funnel, fulfilment, quality, supply and transaction reporting</td></tr>
+    </table>
+    <h3>Not recommended for version one</h3>
+    <p>Nationwide coverage, dozens of categories, native mobile apps, complex auctions, AI matching claims, loyalty currency, automated dispute decisions, domestic-worker payroll and uncontrolled provider self-approval.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">04</div><h2>Trust, operations &amp; quality</h2></div></div>
+    <p class="lead">A home-services marketplace succeeds when customers trust the service process and good providers believe the platform treats them fairly.</p>
+    <h3>Trust framework</h3>
+    <table>
+      <tr><th>Layer</th><th>Controls</th></tr>
+      <tr><td>Identity</td><td>Consent-based identity check, selfie/liveness, phone and payout-account verification</td></tr>
+      <tr><td>Capability</td><td>Category-specific interview, portfolio, reference and practical assessment</td></tr>
+      <tr><td>Access</td><td>Assigned-worker visibility, arrival/departure OTP and controlled address disclosure</td></tr>
+      <tr><td>Transaction</td><td>Itemised quotation, payment record and customer-approved scope changes</td></tr>
+      <tr><td>Delivery</td><td>Checklist, timestamps and before/after evidence where appropriate</td></tr>
+      <tr><td>Recovery</td><td>Human support, payout hold process, correction/refund rules and incident escalation</td></tr>
+    </table>
+    <h3>Managed pilot model</h3>
+    <p>The first live bookings should be assisted by an operations team. Manual oversight allows the business to learn real pricing, travel, cancellation, material and complaint patterns before encoding them into automation.</p>
+    <div class="grid2">
+      <div class="card"><h3>Provider operations</h3><ul><li>Recruit and screen supply</li><li>Approve realistic service zones</li><li>Train and monitor probation</li><li>Coach, restrict or suspend</li></ul></div>
+      <div class="card"><h3>Customer operations</h3><ul><li>Monitor unfilled and late jobs</li><li>Support quotations and changes</li><li>Resolve complaints and refunds</li><li>Reconcile booking outcomes</li></ul></div>
+    </div>
+    <h3>Quality score</h3>
+    <p>Provider ranking should combine category fit, availability, distance, acceptance, punctuality, completion, authenticated reviews, repeat-customer selection and dispute history. Ratings alone are too easy to misread or manipulate.</p>
+    <div class="note"><b>Core promise:</b> the platform does not simply introduce two parties. It records the agreement and supports a fair resolution when delivery does not match it.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">05</div><h2>Business &amp; revenue model</h2></div><span class="tag">Commercial</span></div>
+    <h3>Recommended revenue streams</h3>
+    <table>
+      <tr><th>Revenue</th><th>Starting approach</th><th>Timing</th></tr>
+      <tr><td>Completed-job commission</td><td>Test approximately 12–18% by category</td><td>Launch</td></tr>
+      <tr><td>Customer service/protection fee</td><td>Small, transparent amount tested for sensitivity</td><td>Launch or post-pilot</td></tr>
+      <tr><td>Recurring service plans</td><td>Cleaning/maintenance bundles</td><td>After reliable repeat delivery</td></tr>
+      <tr><td>Business subscription</td><td>Property portfolio, approvals and reporting</td><td>Growth phase</td></tr>
+      <tr><td>Promoted placement</td><td>Clearly labelled; never overrides minimum quality</td><td>Later</td></tr>
+    </table>
+    <h3>Illustrative transaction model</h3>
+    <table>
+      <tr><th>Example</th><th>Value</th><th>Explanation</th></tr>
+      <tr><td>Average booking value</td><td>₦25,000</td><td>Planning assumption only</td></tr>
+      <tr><td>Commission at 15%</td><td>₦3,750</td><td>Platform gross revenue before variable costs</td></tr>
+      <tr><td>Potential customer fee at 3%</td><td>₦750</td><td>Only if validated and transparently displayed</td></tr>
+      <tr><td>Gross platform revenue</td><td>₦4,500</td><td>Payment, support, refunds and operations still apply</td></tr>
+    </table>
+    <h3>Business model validation questions</h3>
+    <ul><li>Will customers pay enough to support provider earnings and service quality?</li><li>Can the platform fill jobs within an acceptable time and travel radius?</li><li>Does the commission cover transaction and operational variable costs?</li><li>Do providers remain active and accept enough suitable work?</li><li>Do customers return without permanent discounting?</li></ul>
+    <div class="callout"><strong>Commercial discipline:</strong> registrations and gross booking value can look impressive while the company loses money. Manage contribution margin, repeat rate and provider earnings alongside growth.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">06</div><h2>Technology &amp; security</h2></div></div>
+    <p class="lead">We recommend a web-first progressive application that works well on mobile devices and can be installed from the browser. Native applications can follow after product-market fit.</p>
+    <table>
+      <tr><th>Layer</th><th>Approach</th><th>Purpose</th></tr>
+      <tr><td>Frontend</td><td>Responsive modern web/PWA</td><td>Customer, provider and operations experiences</td></tr>
+      <tr><td>Backend</td><td>Modular API and booking state machine</td><td>Business rules, roles, payments and events</td></tr>
+      <tr><td>Database</td><td>Relational transactional database</td><td>Bookings, users, services, ledger and history</td></tr>
+      <tr><td>File storage</td><td>Private object storage</td><td>Identity, job and dispute evidence</td></tr>
+      <tr><td>Integrations</td><td>Payments, identity, maps and messaging</td><td>Use established vendors where appropriate</td></tr>
+      <tr><td>Monitoring</td><td>Error, security, audit and business-event logs</td><td>Trace failures and sensitive actions</td></tr>
+    </table>
+    <h3>Security requirements</h3>
+    <div class="grid2">
+      <div class="card"><ul><li>Encrypted transport and protected storage</li><li>Role-based permissions</li><li>Staff multi-factor authentication</li><li>Private media access</li><li>Rate limits and abuse controls</li></ul></div>
+      <div class="card"><ul><li>Verified payment webhooks</li><li>Immutable financial/audit history</li><li>Backup and restoration process</li><li>Incident-response procedure</li><li>Data-retention and deletion rules</li></ul></div>
+    </div>
+    <h3>Data and compliance</h3>
+    <p>The final implementation must be reviewed for applicable privacy, consumer, tax, payment and labour/recruitment obligations in the launch jurisdiction. Identity verification must use informed consent and should supplement—not replace—skill, reference and operational checks.</p>
+    <h3>Ownership and handover</h3>
+    <p>Unless the final contract states otherwise, the client should own the approved custom source code and production accounts after full payment. Third-party libraries, services and licensed assets remain subject to their own terms.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">07</div><h2>Delivery roadmap &amp; governance</h2></div><span class="tag">14–20 weeks</span></div>
+    <div class="phase"><b>Phase 1 · 2–3 weeks</b><h3>Discovery and product definition</h3><p>Stakeholder workshops, customer/provider research, launch scope, service blueprint, policies, product requirements, prototype and technical plan.</p><p><b>Outputs:</b> validated brief, process maps, backlog, prototype, delivery plan and refined estimate.</p></div>
+    <div class="phase"><b>Phase 2 · 3–5 weeks, overlapping</b><h3>Concierge pilot and operating validation</h3><p>Recruit initial providers and process real assisted bookings using lightweight tools. Validate service scopes, pricing, travel, support and quality.</p><p><b>Outputs:</b> evidence report, revised business rules, provider scorecard and operations playbooks.</p></div>
+    <div class="phase"><b>Phase 3 · 8–12 weeks</b><h3>MVP design and development</h3><p>Iterative product build, integrations, administration, QA, security controls, staging demonstrations and user acceptance testing.</p><p><b>Outputs:</b> tested marketplace MVP, deployment, administrator guidance and launch checklist.</p></div>
+    <div class="phase"><b>Phase 4 · 2–4 weeks</b><h3>Controlled launch and stabilisation</h3><p>Limited rollout, monitoring, support, defect correction, reconciliation checks and performance review.</p><p><b>Outputs:</b> production release, launch report, prioritised improvement roadmap and handover.</p></div>
+    <h3>Project governance</h3>
+    <table>
+      <tr><th>Cadence</th><th>Activity</th><th>Participants</th></tr>
+      <tr><td>Weekly</td><td>Delivery review, decisions, risks and next sprint</td><td>Client owner + product lead</td></tr>
+      <tr><td>Fortnightly</td><td>Working-product demonstration and feedback</td><td>Project stakeholders</td></tr>
+      <tr><td>At each phase gate</td><td>Formal acceptance or documented revisions</td><td>Authorised client approver</td></tr>
+      <tr><td>Ongoing</td><td>Shared decision, issue and change log</td><td>Both teams</td></tr>
+    </table>
+    <div class="note"><b>Timeline assumption:</b> client feedback, vendor onboarding, content, legal decisions and credentials arrive on schedule. Delays in these dependencies may shift delivery dates.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">08</div><h2>Engagement options &amp; investment</h2></div><span class="tag">Customisable</span></div>
+    <p class="small">The ranges below are proposal placeholders, not a binding quotation. Select one option and replace it with a final scoped price after discovery.</p>
+    <div class="grid3">
+      <div class="card package"><h3>Strategy Sprint</h3><p class="price">₦2.5m–₦5m</p><p><b>Best for:</b> validating the opportunity before development.</p><ul><li>Research and workshops</li><li>Business model</li><li>Service blueprint</li><li>Product requirements</li><li>Clickable prototype</li><li>Build estimate</li></ul><p><b>Duration:</b> 2–4 weeks</p></div>
+      <div class="card package featured"><h3>Marketplace MVP</h3><p class="price">₦12m–₦28m</p><p><b>Best for:</b> launching a focused transactional platform.</p><ul><li>Strategy Sprint outputs</li><li>Customer/provider/admin</li><li>Booking and quotation</li><li>Payments and notifications</li><li>Verification integration</li><li>QA, deployment and handover</li></ul><p><b>Duration:</b> 12–18 weeks</p></div>
+      <div class="card package"><h3>Launch Partnership</h3><p class="price">From ₦30m</p><p><b>Best for:</b> product plus operating launch support.</p><ul><li>Marketplace MVP</li><li>Concierge pilot support</li><li>Provider operations design</li><li>Analytics and growth setup</li><li>Launch stabilisation</li><li>90-day optimisation</li></ul><p><b>Duration:</b> 5–7 months</p></div>
+    </div>
+    <h3>Suggested payment schedule</h3>
+    <table>
+      <tr><th>Milestone</th><th>Share</th><th>Trigger</th></tr>
+      <tr><td>Project commencement</td><td>40%</td><td>Signed agreement and kickoff</td></tr>
+      <tr><td>Approved product design / development start</td><td>30%</td><td>Requirements and prototype acceptance</td></tr>
+      <tr><td>Staging MVP ready for acceptance testing</td><td>20%</td><td>Core scope demonstrated</td></tr>
+      <tr><td>Production launch and handover</td><td>10%</td><td>Accepted release and final documentation</td></tr>
+    </table>
+    <h3>Usually billed separately</h3>
+    <p>Payment-gateway, SMS/WhatsApp, identity verification, maps, hosting, domains, app-store accounts, external security audit, legal/tax advice, licensed media, insurance and field-provider onboarding costs.</p>
+    <div class="callout"><strong>Commercial recommendation:</strong> contract discovery first if the client has not validated categories, location, pricing, provider supply or compliance. A fixed MVP quotation without these decisions carries unnecessary cost and change risk.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">09</div><h2>Responsibilities &amp; assumptions</h2></div></div>
+    <table>
+      <tr><th>Our team</th><th>Client team</th></tr>
+      <tr><td>Product strategy, UX/UI, technical design, development, QA, deployment support and agreed documentation</td><td>Single authorised owner, timely feedback, business decisions, access credentials, vendor accounts and approvals</td></tr>
+      <tr><td>Facilitate research and translate evidence into product requirements</td><td>Provide access to customers, providers, operations stakeholders and subject-matter experts</td></tr>
+      <tr><td>Implement agreed security and privacy controls in the product</td><td>Obtain legal, tax, regulatory, insurance and employment advice; approve policies and contracts</td></tr>
+      <tr><td>Report delivery status, decisions, risks and scope changes</td><td>Review demonstrations and accept or reject milestones within agreed time</td></tr>
+    </table>
+    <h3>Key assumptions</h3>
+    <ul><li>One launch country/city and one currency in MVP.</li><li>One approved payment, map, messaging and identity vendor per capability.</li><li>Client supplies final legal documents, pricing, policies, brand assets and service content.</li><li>Existing external services provide stable, documented APIs and approve the client account.</li><li>Feedback is consolidated through the nominated product owner.</li></ul>
+    <h3>Exclusions unless added to scope</h3>
+    <div class="grid2">
+      <div class="card"><ul><li>Native iOS/Android apps</li><li>International or multi-currency operation</li><li>Payroll or employee management</li><li>Insurance underwriting</li><li>Hardware/IoT tracking</li></ul></div>
+      <div class="card"><ul><li>Call-centre staffing</li><li>Provider field verification execution</li><li>Legal/regulatory representation</li><li>Marketing media spend</li><li>Unlimited post-launch changes</li></ul></div>
+    </div>
+    <h3>Change control</h3>
+    <p>Any request outside the approved scope will be recorded with its effect on price, timeline and dependencies. Work begins only after both parties approve the change in writing.</p>
+    <h3>Warranty and support placeholder</h3>
+    <p>Include a [30/60/90]-day defect-remediation period for functionality delivered under the approved scope. New features, vendor changes, content changes and operational support should be covered by a separate maintenance agreement.</p>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">10</div><h2>Success measures &amp; next steps</h2></div></div>
+    <h3>Marketplace launch scorecard</h3>
+    <table>
+      <tr><th>Area</th><th>Measures</th></tr>
+      <tr><td>Customer demand</td><td>Qualified requests, request-to-paid conversion, repeat rate and acquisition cost</td></tr>
+      <tr><td>Provider supply</td><td>Verified active providers, availability, acceptance and sustainable earnings</td></tr>
+      <tr><td>Fulfilment</td><td>Fill rate, time to match, on-time arrival, completion and cancellation</td></tr>
+      <tr><td>Service quality</td><td>Authenticated ratings, rework, disputes, refunds and repeat-provider selection</td></tr>
+      <tr><td>Commercial health</td><td>GMV, take rate, variable cost, contribution margin and customer payback</td></tr>
+      <tr><td>Trust and safety</td><td>Verification completion, incidents and resolution time</td></tr>
+    </table>
+    <h3>Recommended next steps</h3>
+    <ol><li>Hold a 60–90 minute alignment session with decision-makers.</li><li>Confirm launch geography, initial categories, users and business ambition.</li><li>Select the Strategy Sprint, Marketplace MVP or Launch Partnership.</li><li>Issue the final scope, timeline, price and agreement.</li><li>Complete kickoff payment and schedule research/workshops.</li></ol>
+    <div class="callout"><strong>Why work with us:</strong> we approach this as a marketplace business with a digital product—not as a website containing provider profiles. Product design, service operations, trust, payments and commercial viability are planned together.</div>
+    <h3>Proposal acceptance</h3>
+    <div class="grid2">
+      <div><div class="sign"></div><p class="small">Client name and signature</p><div class="sign"></div><p class="small">Date</p></div>
+      <div><div class="sign"></div><p class="small">Service provider name and signature</p><div class="sign"></div><p class="small">Date</p></div>
+    </div>
+    <div class="footer-note">This proposal is not a contract. Final obligations begin only under a signed services agreement and agreed statement of work.</div>
+  </section>
+
+  <section class="section">
+    <div class="section-head"><div><div class="section-no">Appendix</div><h2>Client discovery checklist</h2></div></div>
+    <p>Use these questions before issuing a final quotation:</p>
+    <div class="grid2">
+      <div class="card"><h3>Market and customer</h3><ul><li>Which city and neighbourhoods?</li><li>Who is the first paying customer?</li><li>Which five services launch first?</li><li>What evidence of demand exists?</li><li>What customer promise is affordable?</li></ul></div>
+      <div class="card"><h3>Supply and operations</h3><ul><li>How will providers be recruited?</li><li>Who verifies skills and identity?</li><li>Who handles support and disputes?</li><li>What are service hours?</li><li>What happens after a no-show?</li></ul></div>
+      <div class="card"><h3>Commercial</h3><ul><li>Fixed price, quotation or both?</li><li>What commission is proposed?</li><li>Who pays gateway/verification fees?</li><li>What refund rules apply?</li><li>What pilot budget is approved?</li></ul></div>
+      <div class="card"><h3>Technology and compliance</h3><ul><li>Which vendor accounts already exist?</li><li>Who owns privacy/legal approvals?</li><li>What data must be retained?</li><li>Which internal roles need access?</li><li>What launch date is genuinely fixed?</li></ul></div>
+    </div>
+    <div class="callout" style="margin-top:20px"><strong>[Your Company]</strong><br/>[Your website] &nbsp; · &nbsp; [Your email] &nbsp; · &nbsp; [Your phone / WhatsApp]<br/><br/><b>Let’s build a home-services marketplace people can actually trust.</b></div>
+    <div class="footer-note">Template version 1.0 · Prepared 25 October 2026 · Replace all bracketed fields before external use.</div>
+  </section>
+</body>
+</html>
